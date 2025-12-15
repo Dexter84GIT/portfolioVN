@@ -1,0 +1,528 @@
+@import url('https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&family=Caveat:wght@400..700&display=swap');
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+:root {
+    --black: #242424;
+    --white: #ffffff;
+    --red: #FF2D21;
+}
+html {
+    font-size: 10px;
+    scroll-behavior: smooth;
+}
+a {
+    text-decoration: none;
+}
+.wrapper {
+    scroll-snap-type: y mandatory; 
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+body {
+    background: var(--black);
+    font-family: "Anonymous Pro", monospace;
+    color: var(--white);
+    position: relative;
+}
+section {
+    width: 100hh;
+    height: 100vh;
+    scroll-snap-align: start;
+    background: url(../img/wood.webp) no-repeat center center /cover;
+    /* overflow: hidden; */
+} 
+.container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+}
+.header {
+    padding: 70px 0;
+    height: calc(100vh);
+    position: relative;
+    background: url(../img/wood.webp) no-repeat center center /cover;
+    scroll-snap-align: start;
+}
+.header .container {
+    height: 100%;
+}
+.header-title {
+    font-size: 3rem;
+}
+.link {
+    font-size: 2rem;
+    color: var(--red);
+    font-weight: bold;
+    opacity: 0;
+    padding: 10px 15px;
+    border-radius: 25px;
+    background: #ffffff00;
+    border: 2px solid var(--red);
+    width: fit-content;
+}
+.link span {
+    color: var(--white);
+}
+/*MODAL*/
+.modal-wrapper {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100%;
+    background: #000000bc;
+    z-index: -1;
+}
+.modal-wrapper.open {
+    z-index: 60;
+}
+.modal {
+    position: fixed;
+    top: 30%;
+    left: 35%;
+    max-width: 400px;
+    transform: rotate(10deg);
+}
+.modal-form {
+    transform: rotate(-8deg);
+    position: absolute;
+    top: 20%;
+    left: 20%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 0 15px;
+    width: -webkit-fill-available;
+}
+.modal-row p {
+    color: var(--black);
+    font-size: 1.5rem;
+}
+.modal-text input {
+    background: #ffffff00;
+    outline: none;
+    border: none;
+    border-bottom: 1px solid var(--red);
+    padding: 5px 10px;
+    max-width: 90%;
+    width: fit-content;
+}
+.modal img {
+    width: 100%;
+}
+ @keyframes modalFade {
+  from {top:-320px; opacity:0}
+  to {top:0; opacity:1}
+}
+.radio-column {
+    display: flex;
+    align-items: center;
+    gap: 0px;
+    color: var(--black);
+    gap: 10px;
+    margin-top: 10px;
+}
+.radio-column label {
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+.radio-column label:hover {
+    transform: translateX(5px);
+    transition: .3s ease;
+}
+.radio-column label:not(hover) {
+    transition: .3s ease; 
+}
+.radio-column input {
+    opacity: 0;
+}
+.radio-column input[type='radio']:checked ~ label {
+    border-bottom: 1px solid var(--red);
+}
+.modal-submit {
+    display: flex;
+    justify-content: center;
+}
+.modal-submit input {
+    font-size: 3.5rem;
+    background: #ffffff00;
+    color: var(--red);
+    border: none;
+    padding: 10px 20px;
+    transform: rotate(-10deg);
+    font-family: "Caveat", cursive;
+    cursor: pointer;
+}
+.modal-submit:hover input {
+    transform: scale(1.2) rotate(11deg);
+    transition: .3s ease-in;
+}
+.modal-submit:not(hover) input {
+    transition: .3s ease-in;
+}
+/*KEYBOARD*/ 
+.keyboard {
+    max-width: 100%;
+    width: 100%;
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    top: -20%;
+    left: 0px;
+    z-index: 20;
+}
+.keyboard img {
+    width: 80%;
+}
+.keyboard:hover {
+    transform: translateY(50px);
+    transition: .5s;
+}
+.keyboard:not(hover) {
+    transition: .5s;
+}
+.keyboard:hover ~ .headphones {
+    transform: translateY(70px) rotate(-30deg);
+}
+.keyboard:hover ~ .photo {
+    transform: translateX(20%) translateY(10%) rotate(20deg);
+    transition: .8s ease;
+}
+.keyboard:hover ~ .coffee {
+    transform: rotate(50deg) translateX(5%) translateY(5%);
+    transition: .8s ease;
+}
+.keyboard:hover ~ .pen {
+    transform: rotate(45deg) translateX(-10%) translateY(20%);
+}
+.keyboard:hover ~ .joystick {
+    transform: rotate(30deg) translateY(10%);
+}
+.keyboard:hover ~ .phone {
+    transform: rotate(-35deg) translateY(5%);
+}
+.keyboard-link {
+    position: absolute;
+    bottom: -15%;
+    left: 50%;
+}
+.keyboard:hover .keyboard-link {
+    opacity: 1;
+    transition: .5s ease;
+}
+/*PEN*/
+.pen {
+    position: absolute;
+    left: -15%;
+    top: 20%;
+    max-width: 400px;
+    transform: rotate(40deg);
+    cursor: pointer;
+    transition: 2s ease-in;
+}
+.pen img {
+    width: 100%;
+}
+.pen:hover {
+    transform: rotate(25deg) translateX(80px) translateY(-40px);
+    transition: .5s;
+}
+.pen:not(hover) {
+    transition: .5s;
+}
+.pen-link {
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+}
+.pen:hover .pen-link {
+    opacity: 1;
+    transition: .8s;
+    transform: translateX(20%) rotate(-20deg);
+}
+.pen:hover ~ .headphones {
+    transform: translateX(10%) translateY(5%) rotate(-5deg);
+}
+/*PHOTO*/
+.photo {
+    max-width: 350px;
+    width: 100%;
+    transform: rotate(10deg);
+    position: absolute;
+    transition: .5s;
+    right: 10%;
+    top: 20%;
+    z-index: 10;
+}
+.photo-card {
+    background: #ffffee;
+    padding: 10px 10px 70px 10px;
+}
+.photo:hover {
+    transition: .8s;
+    cursor: pointer;
+    transform: rotate(15deg) translate(50px);
+}
+.photo:not(hover) {
+    transition: .5s;
+}
+.photo-link {
+    margin-top: 15px;
+    text-align: end;
+}
+.photo-link span {
+    color: var(--white);
+}
+.photo:hover .photo-link {
+    opacity: 1;
+    transition: .5s;
+    transform: rotate(-5deg) translateY(15%); 
+}
+.photo:not(hover) .photo-link {
+    transition: .5s;
+}
+.photo img {
+    width: 100%;
+}
+.photo-description {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--red); 
+    font-family: "Caveat", cursive;
+    position: absolute;
+}
+.photo-heart {
+    position: absolute;
+    right: -50px;
+    bottom: -5px;
+    max-width: 40px;
+    transform: rotate(25deg);
+}
+.photo-heart img {
+    width: 100%;
+}
+/*PHONE*/
+.phone {
+    position: absolute;
+    left: 10%;
+    top: 70%;
+    transform: rotate(-30deg);
+    background: url(../img/phone.svg) no-repeat center center /cover;
+    min-height: 538px;
+    width: 281px;
+}
+.phone img {
+    width: 100%;
+}
+.phone-image {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: 11px;
+    padding: 10px 1px;
+    background: var(--black);
+    width: 82%;
+    margin: 0 auto;
+    margin-top: 12px;
+    border-radius: 25px;
+}
+.phone-image img {
+    border-radius: 25px;
+    opacity: 0;
+}
+.phone-image:hover img {
+    opacity: 1;
+    transition: .5s ease-in;
+}
+.phone-image:not(hover) img {
+    transition: .5s ease-in;
+}
+.phone-image p {
+    color: var(--white);
+    text-align: center;
+    margin-top: 10px;
+}
+.phone-link {
+    margin-bottom: 15px;
+    text-align: end;
+    position: absolute;
+    top: -30px;
+    left: 0px;
+}
+.phone:hover {
+    transform: rotate(-20deg) translateY(-20%) translateX(20%);
+    transition: .8s;
+}
+.phone:not(hover) {
+    transition: .5s;
+}
+.phone:hover .phone-link {
+    opacity: 1;
+    transition: .5s;
+    transform: translateY(-65px) rotate(25deg);
+}
+.phone:hover .phone-image {
+    opacity: 1;
+    transition: .5s ease;
+}
+.phone:not(hover) .phone-image {
+    transition: .5s ease-out;
+}
+.phone-link span {
+    color: var(--white);
+}
+.phone:hover ~ .pen {
+    transform: translateY(-5%) rotate(10deg);
+}
+/*HEADPHONES*/
+.headphones {
+    position: absolute;
+    top: 25%;
+    left: 25%;
+    max-width: 250px;
+    transform: rotate(-15deg);
+    z-index: 30;
+}
+.headphones img {
+    width: 100%;
+}
+.headphones:hover {
+    transform: rotate(-5deg) translateX(-25%) translateY(10%);
+    transition: .5s;
+}
+.headphones:not(hover) {
+    transition: .5s;
+}
+.headphones-link {
+    text-align: center;
+}
+.headphones-link span {
+    color: var(--white);
+}
+.headphones:hover .headphones-link {
+    opacity: 1;
+    transition: .5s;
+    transform: translateY(-40%) rotate(9deg);
+}
+.headphones:not(hover) .headphones-link {
+    transition: .5s;
+}
+/*JOYSTICK*/
+.joystick {
+    position: absolute;
+    bottom: -25%;
+    right: 20%;
+    max-width: 550px;
+    transform: rotate(35deg);
+}
+.joystick:hover {
+    transform: rotate(15deg) translateY(10%) translateX(-20%);
+    transition: .5s ease;
+}
+.joystick:not(hover) {
+    transition: .5s ease;
+}
+.joystick img {
+    width: 100%;
+}
+.joystick:hover ~ .coffee {
+    transform: rotate(45deg) translateX(-20%) translateY(-5%);
+}
+.joystick-link {
+    margin-top: 15px;
+    position: absolute;
+    left: 10%;
+    top: -20%;
+    transform: rotate(-10deg);
+}
+.joystick-link span {
+    color: var(--white);
+}
+.joystick:hover .joystick-link {
+    opacity: 1;
+    transition: .5s ease;
+}
+/*COFFEE*/
+.coffee {
+    position: absolute;
+    right: -10%;
+    bottom: -20%;
+    max-width: 400px;
+    width: 100%;
+    z-index: 20;
+    transition: .8s ease;
+}
+.coffee img {
+    width: 100%;
+}
+.coffee:hover {
+    transform: rotate(-15deg) translateX(-5%) translateY(-5%);
+}
+/*STICKER*/
+.sticker {
+    position: fixed;
+    top: -45%;
+    right: -49%;
+    transform: rotate(45deg);
+    max-width: 500px;
+    width: 100%;
+    z-index: 40;
+}
+.sticker img {
+    width: 100%;
+}
+.sticker:hover {
+    transform: rotate(44deg) translateY(80%) translateX(-30%);
+    transition: .8s ease;
+}
+.sticker:not(hover) {
+    transition: .8s ease;
+}
+.menu {
+    position: absolute;
+    bottom: 24%;
+    left: 40%;
+    z-index: 50;
+    transform: rotate(-12deg);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    font-family: "Caveat", cursive;
+    font-size: 2.5rem;
+}
+.menu a {
+    color: var(--black);
+    text-decoration: none;
+    display: block;
+    padding-bottom: 2px;
+    width: fit-content;
+}
+.menu li:hover a {
+    color: var(--red);
+    transition: .5s ease-in;
+}
+.menu li {
+    position: relative;
+    width: fit-content;
+}
+.menu li.active:before {
+    content: '';
+    width: 10px;
+    height: 20px;
+    border-bottom: 5px solid var(--red);
+    border-right: 4px solid var(--red);
+    position: absolute;
+    right: -15%;
+    top: 0px;
+    transform: rotate(35deg);
+}
+.menu li.active a {
+    font-weight: bold;
+    border-bottom: 3px solid var(--red);
+    color: var(--red);
+}
